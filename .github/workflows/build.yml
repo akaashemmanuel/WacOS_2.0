@@ -20,7 +20,9 @@ jobs:
 
       - name: Package
         shell: pwsh
-        run: .\tools\empacotar.ps1 -Atualizacao -SemAjustes -SemSistema -Zip "$env:GITHUB_WORKSPACE\dist\WacOS-setup.zip"
+        run: |
+          .\tools\empacotar.ps1 -Atualizacao -SemAjustes -SemSistema -Zip "$env:GITHUB_WORKSPACE\dist\WacOS-setup.zip"
+          if (Test-Path "$env:GITHUB_WORKSPACE\dist\WacOS-setup.zip") { exit 0 } else { exit 1 }
 
       - uses: actions/upload-artifact@v4
         with:
